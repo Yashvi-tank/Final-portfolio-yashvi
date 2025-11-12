@@ -1,0 +1,145 @@
+/* ===== Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  box-sizing: border-box;
+  outline: 0;
+  text-decoration: none;
+}
+
+:root {
+  /* existing theme tokens */
+  --color-bg-variantt: #2c2c6c;
+  --color-primary: #4db5ff;
+  --color-primary-variant: rgba(77, 181, 255, 0.4);
+  --color-light: rgba(255, 255, 255, 0.6);
+
+  --transition: all 400ms ease;
+
+  --container-width-lg: 76%;
+  --container-width-md: 86%;
+  --container-width-sm: 90%;
+
+  /* new tokens for typography + surface */
+  --font-heading: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  --bg: #1f1f38;
+  --bg-variant: #141433;
+  --text: #ffffff;
+  --text-dim: rgba(255,255,255,0.72);
+  --border: rgba(255,255,255,0.14);
+}
+
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { display: none; }
+
+/* ===== Base ===== */
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  background-image: url(../src/assets/bg-texture.png);
+}
+
+/*.........General-Styles........*/
+.container {
+  width: var(--container-width-lg);
+  margin: 0 auto;
+  height: 100%;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  font-weight: 700; /* Poppins looks best 600–800 */
+  letter-spacing: .6px;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+
+section { margin-top: 3rem; }
+
+section > h2,
+section > h5 {
+  text-align: center;
+  color: var(--color-light);
+}
+
+section > h2 {
+  color: var(--color-primary);
+  margin-bottom: 3rem;
+}
+
+.text-light { color: var(--text-dim); }
+
+img {
+  display: block;
+  width: 100%;
+  backdrop-filter: blur(2px);
+  object-fit: cover;
+}
+
+/* links */
+a {
+  color: var(--color-primary);
+  transition: var(--transition);
+}
+a:hover { color: var(--color-light); }
+
+/* buttons */
+.btn {
+  width: max-content;
+  display: inline-block;
+  color: var(--color-primary);
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  transition: var(--transition);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+.btn:hover {
+  background: #fff;
+  color: #1f1f38;
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #0b1220;
+  border-color: transparent;
+}
+
+/* cards (shared look, optional) */
+.card {
+  background: var(--color-bg-variantt);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: 0 10px 26px rgba(0,0,0,.22);
+}
+
+/* -----------------------Medium Devices----------------*/
+@media screen and (max-width:1024px) {
+  .container { width: var(--container-width-md); }
+  section { margin-top: 6rem; }
+}
+
+/* -----------------------Small Devices----------------*/
+@media screen and (max-width:600px) {
+  .container { width: var(--container-width-sm); }
+  section > h2 { margin-bottom: 2rem; }
+}
+
+/* Hide Google banner/UI when using the widget programmatically */
+#goog-gt-tt, .goog-te-banner-frame, .goog-te-menu-frame, .goog-logo-link { display: none !important; }
+.goog-te-gadget { height: 0 !important; overflow: hidden !important; }
+body { top: 0 !important; }

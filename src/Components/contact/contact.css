@@ -1,0 +1,58 @@
+/* contact section container */
+.contact__container{
+  width: min(720px, 92%);
+  margin: 0 auto;
+}
+
+/* form card */
+.contact__form{
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-variant);
+  box-shadow: var(--shadow);
+}
+
+/* inputs */
+.contact__form input,
+.contact__form textarea{
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  padding: .9rem 1rem;
+  outline: none;
+  font-family: var(--font-body);
+}
+.contact__form textarea{ resize: vertical; min-height: 140px; }
+
+.contact__form input::placeholder,
+.contact__form textarea::placeholder{
+  color: var(--text-dim);
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(77,181,255,.22);
+}
+
+/* submit button */
+.contact__form .btn{ justify-self: start; }
+.contact__form .btn[disabled]{ opacity: .7; cursor: not-allowed; }
+
+/* status messages */
+.contact__note{
+  margin-top: .25rem;
+  font-size: .95rem;
+}
+.contact__note.success{ color: #34d399; }
+.contact__note.error{ color: #f87171; }
+
+/* responsive tweaks */
+@media (max-width: 600px){
+  .contact__form{ padding: 1rem; }
+}

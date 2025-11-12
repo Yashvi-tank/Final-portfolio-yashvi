@@ -1,0 +1,84 @@
+/* Uses global variables & fonts from App.css */
+
+/* layout wrapper */
+.skill_container{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* ===== Single-line scrolling tech stack ===== */
+.techLine{
+  overflow: hidden;
+  width: 100%;
+  margin: .75rem auto 1.5rem;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.techTrack{
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  padding: .6rem;
+  animation: scrollLine 38s linear infinite;
+}
+@keyframes scrollLine{
+  from{ transform: translateX(0); }
+  to  { transform: translateX(-50%); }
+}
+
+/* small tiles */
+.techTile{
+  min-width: 120px;
+  height: 82px;
+  padding: .9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  color: #fff;
+  transition: transform .18s ease, background .25s ease, border-color .25s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22);
+}
+.techTile:hover{
+  transform: translateY(-4px);
+  background: rgba(77,181,255,.10);
+  border-color: var(--primary);
+}
+.skill__icon{
+  font-size: 1.75rem;
+  color: var(--primary);
+}
+.tileLabel{
+  font-size: .9rem;
+  color: var(--text-dim);
+}
+
+/* ===== Informative paragraph under stack ===== */
+.experience__text{
+  line-height: 1.75;
+  color: var(--text-dim);
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.025));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
+  backdrop-filter: blur(2px);
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+/* headings inside section (keeps theme) */
+#experience h2{ margin-bottom: .6rem; }
+#experience h5{ opacity: .9; }
+
+/* ===== Responsive ===== */
+@media (max-width: 600px){
+  .techTile{ min-width: 96px; height: 76px; }
+  .skill__icon{ font-size: 1.55rem; }
+  .tileLabel{ font-size: .82rem; }
+  .experience__text{ font-size: .96rem; }
+}

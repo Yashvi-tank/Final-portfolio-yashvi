@@ -1,0 +1,101 @@
+.projects__section {
+  text-align: center;
+  padding: 4rem 0;
+  scroll-margin-top: 6rem;
+}
+
+.projects__grid {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.project__card {
+  background: var(--color-bg-variant, #0f0f0f);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  text-align: left;
+}
+
+.project__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.project__thumb {
+  aspect-ratio: 16 / 9;
+  background: #111;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.project__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project__body {
+  padding: 1.25rem 1.25rem 1.75rem;
+}
+
+.project__body h3 {
+  margin-bottom: 0.6rem;
+  color: var(--color-primary, #17b1b1);
+}
+
+.project__desc {
+  font-size: 0.95rem;
+  color: #ddd;
+  opacity: 0.9;
+  margin-bottom: 0.9rem;
+  line-height: 1.6;
+}
+
+.project__tech {
+  font-size: 0.85rem;
+  color: #bbb;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.project__actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid currentColor;
+  padding: 0.55rem 1rem;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary {
+  background: var(--color-primary, #17b1b1);
+  border-color: var(--color-primary, #17b1b1);
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: #14a0a0;
+}
+
+.btn--ghost,
+.btn-primary.btn--ghost {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

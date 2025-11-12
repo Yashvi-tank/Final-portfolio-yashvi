@@ -1,0 +1,96 @@
+/* ===== Fonts (keep either this @import OR the <link> in index.html) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap");
+
+/* ===== Theme Variables ===== */
+:root{
+  --bg: #0a0a1a;                     /* main background */
+  --bg-variant: #141433;             /* card bg */
+  --text: #e9edf3;                   /* main text */
+  --text-dim: #b8c1d9;               /* secondary text */
+  --primary: #4db5ff;                /* accent */
+  --border: rgba(255,255,255,0.12);
+  --shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+  --font-heading: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  --radius-lg: 1.2rem;
+  --radius-md: .9rem;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  letter-spacing: .2px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3, h4, h5, h6{
+  margin: 0 0 .6rem;
+  font-family: var(--font-heading);
+  color: #fff;
+  letter-spacing: .6px;
+}
+h1{ font-size: clamp(2.3rem, 5vw, 3.75rem); font-weight: 800; }
+h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
+h5{ font-size: .95rem; text-transform: uppercase; color: var(--text-dim); letter-spacing: 2px; }
+
+/* ===== Sections ===== */
+section{ padding: 4.5rem 0; position: relative; }
+section > h2{ text-align: center; margin-top: .25rem; }
+section > h5{ text-align: center; }
+
+/* ===== Buttons ===== */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: .2s ease;
+}
+.btn:hover{ border-color: var(--primary); transform: translateY(-1px); }
+.btn-primary{
+  background: var(--primary);
+  color: #0b1220;
+  border-color: transparent;
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover{ filter: brightness(1.05); }
+
+/* ===== Cards (shared) ===== */
+.card{
+  background: var(--bg-variant);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* ===== Links ===== */
+a{ color: var(--primary); text-decoration: none; }
+a:hover{ text-decoration: underline; }
+
+/* ===== Utilities ===== */
+.text-dim{ color: var(--text-dim); }
+.center{ text-align: center; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px){
+  section{ padding: 3.5rem 0; }
+}
